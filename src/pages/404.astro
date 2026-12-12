@@ -1,14 +1,109 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Social from "../components/Social.astro";
+import { FiArrowLeft, FiMail } from "react-icons/fi";
 ---
 
-<Layout title="Page not found | Tanveer's portfolio">
-  <div id="error-page" class="flex flex-col w-1/2 items-center m-auto p-4">
-    <img
-      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDRwZTY5dXR3YWhvbHI5ZjgycWpnOGw4ZjZlY3VqZDQ1NDVmaDE4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UoeaPqYrimha6rdTFV/giphy.gif"
-      alt=""
-    />
-    <p>Sorry, that page doesn't exist.</p>
-    <a class="px-btn px-btn-white mt-4" href="/">Go to Home</a>
-  </div>
+<Layout
+  title="Page not found | Tanveer's portfolio"
+  description="The page you were looking for doesn't exist."
+  noindex
+>
+  <main class="relative flex min-h-screen items-center overflow-hidden bg-[#1a1a1a] px-5 py-20">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="inner relative mx-auto w-full max-w-xl text-center">
+      <p class="code font-alt" aria-hidden="true">404</p>
+
+      <h1 class="font-alt mt-2 text-4xl font-bold text-[#ff9301] md:text-6xl">Page not found</h1>
+      <p class="mx-auto my-4 max-w-md text-lg leading-relaxed text-[#cbcbcb]">
+        Looks like this link took a wrong turn. The page you're looking for doesn't exist or has
+        been moved.
+      </p>
+
+      <p class="path mt-2 mb-8">
+        <code data-path>/</code>
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a class="px-btn px-btn-theme inline-flex items-center gap-2" href="/">
+          <FiArrowLeft /> Back to home
+        </a>
+        <a class="px-btn px-btn-white inline-flex items-center gap-2" href="/#contactus">
+          <FiMail /> Contact me
+        </a>
+      </div>
+
+      <div class="mt-12">
+        <p class="text-sm text-neutral-400 mb-3">Or find me elsewhere</p>
+        <Social />
+      </div>
+    </div>
+  </main>
 </Layout>
+
+<script>
+  // Show the URL the visitor tried to open.
+  const el = document.querySelector<HTMLElement>("[data-path]");
+  if (el) el.textContent = window.location.pathname;
+</script>
+
+<style>
+  .code {
+    font-size: clamp(7rem, 25vw, 14rem);
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px #ff9301;
+    letter-spacing: 0.05em;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .path code {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.06);
+    color: #cbcbcb;
+    font-size: 14px;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 147 1 / 0.18), transparent 65%);
+    pointer-events: none;
+  }
+
+  /* Social icons default to a light-theme color; brighten them on the dark background */
+  .inner :global(.social-icons a) {
+    color: #fff;
+    margin: 0 10px;
+    transition: color 0.2s ease;
+  }
+  .inner :global(.social-icons a:hover) {
+    color: #ff9301;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .code {
+      animation: none;
+    }
+  }
+</style>
