@@ -1,0 +1,45 @@
+---
+const sliderContent = {
+  name: "Tanveer Hossain Jony",
+  description: `I design and develop services for customers of all sizes,
+  specializing in creating stylish, modern websites, web
+  services .`,
+  btnText: " Resume",
+  resumeUrl:
+    "https://drive.google.com/file/d/11HfdazHVrJObHYIuFE3wD2eaIiReT2UM/view?usp=sharing",
+};
+---
+
+<section id="home" class="home-banner">
+  <div class="max-w-[1120px] w-full pl-5 flex justify-center">
+    <div class="full-screen">
+      <div class="w-full md:w-1/2 text-center mt-16">
+        <div class="type-box">
+          <h6>Hello, My name is</h6>
+          <h1 class="font-alt">{sliderContent.name}</h1>
+          <p class="loop-text lead">Full Stack Developer</p>
+          <p class="desc">{sliderContent.description}</p>
+          <div class="mt-4">
+            <a
+              class="px-btn px-btn-white"
+              href={sliderContent.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {sliderContent.btnText}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="hb-me"
+    style={{
+      backgroundImage: `url("/img/slider/home-banner2.jpg")`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    }}
+  >
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import { FiArrowUp } from "react-icons/fi";
+---
+
+<button class="scroll_up" aria-label="Scroll to top" data-scroll-top hidden>
+  <FiArrowUp />
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-scroll-top]");
+  if (button) {
+    const update = () => (button.hidden = window.scrollY <= 500);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+</script>
+
+<style>
+  /* `.scroll_up` sets display:flex, which would override the hidden attribute */
+  .scroll_up[hidden] {
+    display: none;
+  }
+</style>

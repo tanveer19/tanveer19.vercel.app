@@ -1,0 +1,125 @@
+---
+import { FiUser, FiBriefcase, FiFileText, FiPhoneOutgoing } from "react-icons/fi";
+import { FaHome } from "react-icons/fa";
+
+// Icons are React components rendered to static SVG at build time (no JS shipped).
+const navItems = [
+  { id: "home", label: "Home", Icon: FaHome },
+  { id: "about", label: "About", Icon: FiUser },
+  { id: "resume", label: "Resume", Icon: FiFileText },
+  { id: "work", label: "Work", Icon: FiBriefcase },
+  { id: "contactus", label: "Contact", Icon: FiPhoneOutgoing },
+];
+---
+
+<div class="mob-header">
+  <button class="toggler-menu" aria-label="Toggle menu" aria-expanded="false" data-menu-toggle>
+    <div>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+</div>
+
+<header class="header-left z-10" data-header>
+  <div class="scroll-bar">
+    <div class="hl-top">
+      <div class="hl-logo">
+        <a href="/">T</a>
+      </div>
+    </div>
+
+    <ul class="flex flex-wrap nav-menu w-1/2 mx-auto">
+      {
+        navItems.map(({ id, label, Icon }, i) => (
+          <li>
+            <a
+              class:list={["nav-link block nav-tip", { active: i === 0 }]}
+              href={`#${id}`}
+              aria-label={label}
+              data-nav-link={id}
+              data-tip={label}
+            >
+              <Icon />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  /* CSS-only replacement for react-tooltip */
+  .nav-tip {
+    position: relative;
+  }
+  .nav-tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translate(8px, -50%);
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #222;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .nav-tip:hover::after,
+  .nav-tip:focus-visible::after {
+    opacity: 1;
+  }
+  @media (max-width: 768px) {
+    .nav-tip::after {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+
+  const setMenu = (open: boolean) => {
+    header?.classList.toggle("menu-open", open);
+    header?.classList.toggle("z-10", !open);
+    toggle?.firstElementChild?.classList.toggle("active", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+  };
+
+  toggle?.addEventListener("click", () => {
+    if (window.innerWidth <= 768) setMenu(!header?.classList.contains("menu-open"));
+  });
+  links.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+
+  // Scroll spy: highlight the link of the section currently in view.
+  const setActive = (id: string) => {
+    links.forEach((link) => {
+      const on = link.dataset.navLink === id;
+      link.classList.toggle("active", on);
+      link.parentElement?.classList.toggle("active", on);
+    });
+  };
+
+  const sections = [...links]
+    .map((link) => document.getElementById(link.dataset.navLink ?? ""))
+    .filter((el): el is HTMLElement => el !== null);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  sections.forEach((section) => observer.observe(section));
+</script>

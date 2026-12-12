@@ -1,0 +1,38 @@
+---
+import ContactInfo from "./ContactInfo.astro";
+import Map from "./Map.astro";
+import ContactForm from "./ContactForm.jsx";
+---
+
+<div>
+  <section id="contactus" class="section theme-light dark-bg">
+    <div class="container max-w-[1120px] w-full mx-auto">
+      <div class="row flex flex-wrap">
+        <div
+          class="col-lg-5 col-xl-4 m-15px-tb w-full md:w-2/5"
+          data-aos="fade-right"
+          data-aos-duration="1200"
+        >
+          <ContactInfo />
+        </div>
+
+        <div
+          class="col-lg-7 m-15px-tb w-full md:w-3/5"
+          data-aos="fade-right"
+          data-aos-duration="1200"
+          data-aos-delay="200"
+        >
+          <div class="contact-form mx-2">
+            <h4>Say Something</h4>
+            <!-- Interactive island: form + reCAPTCHA, loaded once the page is idle. -->
+            <ContactForm client:idle />
+          </div>
+        </div>
+
+        <div class="col-12 w-full" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+          <Map />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

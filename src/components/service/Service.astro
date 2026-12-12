@@ -1,0 +1,45 @@
+---
+const services = [
+  {
+    icon: "icon-mobile",
+    title: "PSD/Figma to Next.js",
+    description: `Your relaible partner to convert PSD to Next.js using cutting edge technologies`,
+    delay: "",
+  },
+  {
+    icon: "icon-desktop",
+    title: "PSD/Figma to React",
+    description: `Your relaible partner to convert PSD to React using cutting edge technologies`,
+    delay: "200",
+  },
+  {
+    icon: "icon-target",
+    title: "WordPress",
+    description: `I like to work with WordPress too! Let me know if you a fan of WordPress`,
+    delay: "400",
+  },
+];
+---
+
+<div class="row grid grid-cols-1 md:grid-cols-3 gap-3">
+  {
+    services.map((val) => (
+      <div
+        class="col-md-6 col-lg-4 my-3"
+        data-aos="fade-right"
+        data-aos-duration="1200"
+        data-aos-delay={val.delay}
+      >
+        <div class="feature-box-01">
+          <div class="icon">
+            <i class={`icon ${val.icon}`} />
+          </div>
+          <div class="feature-content">
+            <h5>{val.title}</h5>
+            <p>{val.description}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

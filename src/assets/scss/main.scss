@@ -21,27 +21,34 @@ Primary use:  ib-themes
 14. themefy
 
 -------------------------------------------------------------------*/
-// @import "bootstrap";
-@import "et-line-font";
-@import "main/variable";
-@import "main/mixin";
-@import "main/base";
-@import "main/button";
-@import "main/color";
-@import "main/header";
-@import "main/footer";
-@import "main/blog";
-@import "main/portfolio";
-@import "main/style";
-@import "main/404";
-@import "main/preview";
-@import "main/animation";
-@import "main/slick";
-@import "main/modal";
-@import "main/rtl";
-@import "main/custom-theme-dark";
+// Declare Tailwind's layer order first, then put the theme in `components`
+// so Tailwind utilities still win over theme rules (same as with Tailwind 3),
+// while the theme still wins over Tailwind's preflight reset.
+@layer theme, base, components, utilities;
 
-//fix social icons and nav
-svg {
-  display: inline !important;
+@layer components {
+  // @import "bootstrap";
+  @import "et-line-font";
+  @import "main/variable";
+  @import "main/mixin";
+  @import "main/base";
+  @import "main/button";
+  @import "main/color";
+  @import "main/header";
+  @import "main/footer";
+  @import "main/blog";
+  @import "main/portfolio";
+  @import "main/style";
+  @import "main/404";
+  @import "main/preview";
+  @import "main/animation";
+  @import "main/slick";
+  @import "main/modal";
+  @import "main/rtl";
+  @import "main/custom-theme-dark";
+
+  //fix social icons and nav
+  svg {
+    display: inline !important;
+  }
 }

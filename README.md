@@ -2,7 +2,18 @@
 
 Live site: https://tanveer19.vercel.app
 
-Built with **React 19**, **Vite**, **Tailwind CSS / SCSS**, and a **Vercel Serverless Function** (`/api/contact`) backed by **Google reCAPTCHA v3** and **EmailJS**.
+Built with **Astro 7** (static output, React islands for the portfolio gallery and contact form), **Tailwind CSS 4 / SCSS**, **Bun**, and a **Vercel Serverless Function** (`/api/contact`) backed by **Google reCAPTCHA v3** and **EmailJS**.
+
+---
+
+## Project structure
+
+- `src/pages/` — Astro pages (`index.astro`, `404.astro`)
+- `src/layouts/Layout.astro` — HTML shell, SEO meta tags, AOS init
+- `src/components/` — sections as `.astro` components (no client JS); only
+  `portfolio/PortfolioAnimation.jsx` and `Contact/ContactForm.jsx` hydrate as React islands
+- `src/assets/scss/` — legacy theme styles (in the `components` cascade layer)
+- `api/contact.js` — Vercel serverless function for the contact form
 
 ---
 
@@ -10,7 +21,7 @@ Built with **React 19**, **Vite**, **Tailwind CSS / SCSS**, and a **Vercel Serve
 
 ### 1. Install dependencies
 ```bash
-pnpm install
+bun install
 ```
 
 ### 2. Configure environment variables
@@ -21,7 +32,7 @@ cp .env.example .env.local
 
 | Variable | Exposure | Description |
 | --- | --- | --- |
-| `VITE_RECAPTCHA_SITE_KEY` | Browser (public) | Google reCAPTCHA v3 **Site Key** |
+| `PUBLIC_RECAPTCHA_SITE_KEY` | Browser (public) | Google reCAPTCHA v3 **Site Key** |
 | `RECAPTCHA_SECRET_KEY` | Server only | Google reCAPTCHA v3 **Secret Key** |
 | `EMAILJS_SERVICE_ID` | Server only | EmailJS Service ID |
 | `EMAILJS_TEMPLATE_ID` | Server only | EmailJS Template ID |
@@ -30,20 +41,20 @@ cp .env.example .env.local
 | `RECAPTCHA_ALLOWED_HOSTS` | Server only *(optional)* | Comma-separated allowed hostnames (default: `tanveer19.vercel.app,localhost`) |
 
 ### 3. Run the dev server
-- **Frontend only** (`vite` does not mount `/api/contact`):
+- **Frontend only** (`astro dev` does not mount `/api/contact`):
   ```bash
-  pnpm dev
+  bun dev
   ```
 - **Frontend + `/api/contact` serverless function**:
   ```bash
-  npx vercel dev
+  bunx vercel dev
   ```
 
 ---
 
 ## Deploying to Vercel
 
-This project is configured for zero-config deployment on **Vercel** (static Vite build + `/api/contact` serverless function + security headers in `vercel.json`).
+This project is configured for zero-config deployment on **Vercel** (static Astro build + `/api/contact` serverless function + security headers in `vercel.json`).
 
 ### 1. External Service Setup (One-Time)
 
@@ -63,12 +74,12 @@ This project is configured for zero-config deployment on **Vercel** (static Vite
 
 1. Import the GitHub repository (`tanveer19/tanveer19.vercel.app`) at [vercel.com/new](https://vercel.com/new), or use the existing linked project.
 2. Confirm Build & Output settings (auto-detected by Vercel):
-   - **Framework Preset:** `Vite`
-   - **Install Command:** `pnpm install`
-   - **Build Command:** `pnpm build`
+   - **Framework Preset:** `Astro`
+   - **Install Command:** `bun install`
+   - **Build Command:** `bun run build`
    - **Output Directory:** `dist`
 3. Go to **Project Settings → Environment Variables** and add for **Production** (and **Preview** if desired):
-   - `VITE_RECAPTCHA_SITE_KEY`
+   - `PUBLIC_RECAPTCHA_SITE_KEY`
    - `RECAPTCHA_SECRET_KEY`
    - `EMAILJS_SERVICE_ID`
    - `EMAILJS_TEMPLATE_ID`
@@ -90,11 +101,11 @@ Pushing to any other branch or opening a pull request creates a **Preview Deploy
 #### Option B: Deploy via Vercel CLI
 ```bash
 # Link to the existing Vercel project (first time only)
-npx vercel link
+bunx vercel link
 
 # Deploy a preview build
-npx vercel
+bunx vercel
 
 # Deploy directly to production
-npx vercel --prod
+bunx vercel --prod
 ```

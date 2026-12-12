@@ -1,0 +1,22 @@
+---
+import { FaFacebookF, FaTwitter, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
+
+const socialLinks = [
+  { Icon: FaGithub, size: 18, label: "GitHub", link: "https://github.com/tanveer19" },
+  { Icon: FaLinkedinIn, label: "LinkedIn", link: "https://www.linkedin.com/in/tanveer-hossain-jony/" },
+  { Icon: FaTwitter, label: "Twitter", link: "https://twitter.com/thjbd19" },
+  { Icon: SiLeetcode, label: "LeetCode", link: "https://leetcode.com/tanveer19/" },
+  { Icon: FaFacebookF, label: "Facebook", link: "https://www.facebook.com/thjbd19" },
+];
+---
+
+<div class="social-icons flex flex-wrap pl-0 mb-0 list-none justify-center">
+  {
+    socialLinks.map(({ Icon, size, label, link }) => (
+      <a href={link} rel="noreferrer" target="_blank" aria-label={label}>
+        <Icon size={size} />
+      </a>
+    ))
+  }
+</div>

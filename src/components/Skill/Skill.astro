@@ -1,0 +1,50 @@
+---
+import { IoLogoJavascript } from "react-icons/io5";
+import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaAws, FaGitAlt } from "react-icons/fa";
+import { DiMongodb, DiPostgresql } from "react-icons/di";
+import {
+  SiTypescript,
+  SiTailwindcss,
+  SiFirebase,
+  SiNextdotjs,
+  SiExpress,
+  SiPrisma,
+} from "react-icons/si";
+
+// `iconColor` is left out for icons that should inherit the text color.
+const skills = [
+  { Icon: IoLogoJavascript, name: "JavaScript", delay: "0", color: "#F7DF1E", iconColor: "#F7DF1E" },
+  { Icon: SiTypescript, name: "TypeScript", delay: "100", color: "#3178C6", iconColor: "#3178C6" },
+  { Icon: FaReact, name: "React", delay: "200", color: "#61DAFB", iconColor: "#61DAFB" },
+  { Icon: SiNextdotjs, name: "Next.js", delay: "300", color: "#ffffff" },
+  { Icon: FaNodeJs, name: "Node.js", delay: "400", color: "#339933", iconColor: "#339933" },
+  { Icon: SiExpress, name: "Express", delay: "450", color: "#ffffff" },
+  { Icon: FaHtml5, name: "HTML5", delay: "500", color: "#E34F26", iconColor: "#E34F26" },
+  { Icon: FaCss3Alt, name: "CSS3", delay: "600", color: "#1572B6", iconColor: "#1572B6" },
+  { Icon: SiTailwindcss, name: "Tailwind CSS", delay: "700", color: "#06B6D4", iconColor: "#06B6D4" },
+  { Icon: DiMongodb, name: "MongoDB", delay: "800", color: "#47A248", iconColor: "#47A248" },
+  { Icon: DiPostgresql, name: "PostgreSQL", delay: "900", color: "#4169E1", iconColor: "#4169E1" },
+  { Icon: SiPrisma, name: "Prisma", delay: "950", color: "#ffffff" },
+  { Icon: SiFirebase, name: "Firebase", delay: "1000", color: "#FFCA28", iconColor: "#FFCA28" },
+  { Icon: FaGitAlt, name: "Git", delay: "1100", color: "#F05032", iconColor: "#F05032" },
+  { Icon: FaAws, name: "AWS", delay: "1200", color: "#FF9900", iconColor: "#FF9900" },
+];
+---
+
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+  {
+    skills.map(({ Icon, name, delay, color, iconColor }) => (
+      <div data-aos="fade-up" data-aos-duration="1200" data-aos-delay={delay}>
+        <div
+          class="feature-box-02 flex flex-col items-center p-4 rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:scale-105 border border-transparent hover:border-(--skill-color) hover:shadow-[0_0_20px_var(--skill-color)] group"
+          style={{ "--skill-color": color }}
+        >
+          <div class="icon mb-2 transition-transform duration-300 group-hover:scale-110">
+            <Icon size={32} color={iconColor} />
+          </div>
+          <h6 class="text-sm text-center font-medium">{name}</h6>
+        </div>
+      </div>
+    ))
+  }
+</div>
