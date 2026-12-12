@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+// External links use <a> with rel="noopener noreferrer" (not router <Link>)
 
 // const conctInfo = {
 //   phone: "+04 6545-9535-6515",
@@ -28,13 +28,14 @@ const Slider = () => {
                 <p className="loop-text lead">Full Stack Developer</p>
                 <p className="desc">{sliderContent.description}</p>
                 <div className="mt-4">
-                  <Link
+                  <a
                     className="px-btn px-btn-white"
-                    to="https://drive.google.com/file/d/11HfdazHVrJObHYIuFE3wD2eaIiReT2UM/view?usp=sharing"
+                    href="https://drive.google.com/file/d/11HfdazHVrJObHYIuFE3wD2eaIiReT2UM/view?usp=sharing"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {sliderContent.btnText}
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

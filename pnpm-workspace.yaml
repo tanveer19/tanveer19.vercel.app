@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: true
+  # Optional native file watcher for sass; not needed (Vite handles watching)
+  "@parcel/watcher": false

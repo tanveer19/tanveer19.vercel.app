@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import "./assets/scss/main.scss";
 import "./index.css";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
@@ -32,7 +33,11 @@ const App = () => {
 
   return (
     <React.StrictMode>
-      <RouterProvider router={router}></RouterProvider>
+      <GoogleReCaptchaProvider
+        reCaptchaKey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+      >
+        <RouterProvider router={router}></RouterProvider>
+      </GoogleReCaptchaProvider>
     </React.StrictMode>
   );
 };

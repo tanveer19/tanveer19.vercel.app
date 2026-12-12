@@ -218,7 +218,7 @@ const PortfolioAnimation = () => {
             <TabPanel key={i}>
               <PortfolioTabPanel
                 items={portfolioItems.filter(
-                  (item) => tab === "All" || item.category.includes(tab)
+                  (item) => tab === "All" || item.category.includes(tab),
                 )}
               />
             </TabPanel>

@@ -1,8 +1,6 @@
-import React from "react";
-import { useRef } from "react";
+import React, { useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
-import emailjs from "@emailjs/browser";
-import { useState } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 const Contact = () => {
   const {
@@ -13,36 +11,53 @@ const Contact = () => {
   } = useForm();
 
   const [message, setMessage] = useState("");
-  const form = useRef();
+  const [errorMsg, setErrorMsg] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const { executeRecaptcha } = useGoogleReCaptcha();
 
-  const onSubmit = (data, e) => {
-    e.preventDefault();
+  const onSubmit = useCallback(
+    async (data, e) => {
+      e.preventDefault();
+      setMessage("");
+      setErrorMsg("");
 
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_YOUR_SERVICE_ID,
-        import.meta.env.VITE_YOUR_TEMPLATE_ID,
-        form.current,
-        {
-          publicKey: import.meta.env.VITE_YOUR_PUBLIC_KEY,
-        }
-      )
+      if (!executeRecaptcha) {
+        setErrorMsg("reCAPTCHA not ready. Please wait and try again.");
+        return;
+      }
 
-      .then(
-        () => {
-          console.log("SUCCESS!");
+      setSubmitting(true);
+
+      try {
+        const recaptchaToken = await executeRecaptcha("contact_form");
+
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, recaptchaToken }),
+        });
+
+        const json = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          setErrorMsg(json.error || "Something went wrong. Please try again.");
+        } else {
           reset();
-          setMessage("Your message has been sent successfully");
-        },
-        (error) => {
-          console.log("FAILED...", error.text);
+          setMessage("Your message has been sent successfully!");
         }
-      );
-  };
+      } catch (err) {
+        console.error(err);
+        setErrorMsg("Network error. Please try again.");
+      } finally {
+        setSubmitting(false);
+      }
+    },
+    [executeRecaptcha, reset],
+  );
 
   return (
     <>
-      <form ref={form} onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <div className="row flex flex-wrap">
           <div className="col-md-6 w-1/2">
             <div className="form-group mb-3 mr-3">
@@ -50,7 +65,8 @@ const Contact = () => {
                 type="text"
                 className="form-control w-full py-2 px-3 block theme-light "
                 placeholder="Full name"
-                {...register("name", { required: true })}
+                maxLength={100}
+                {...register("name", { required: true, maxLength: 100 })}
               />
               {errors.name && errors.name.type === "required" && (
                 <span className="invalid-feedback">Name is required</span>
@@ -65,16 +81,21 @@ const Contact = () => {
                 type="email"
                 className="form-control w-full py-2 px-3 block theme-light"
                 placeholder="Email address"
+                maxLength={254}
                 {...register(
                   "email",
                   {
                     required: "Email is Required",
+                    maxLength: {
+                      value: 254,
+                      message: "Email is too long",
+                    },
                     pattern: {
                       value: /\S+@\S+\.\S+/,
                       message: "Entered value does not match email format",
                     },
                   },
-                  { required: true }
+                  { required: true },
                 )}
               />
               {errors.email && (
@@ -90,7 +111,8 @@ const Contact = () => {
                 type="text"
                 className="form-control w-full py-2 px-3 block theme-light"
                 placeholder="Subject"
-                {...register("subject", { required: true })}
+                maxLength={200}
+                {...register("subject", { required: true, maxLength: 200 })}
               />
               {errors.subject && (
                 <span className="invalid-feedback">Subject is required.</span>
@@ -105,7 +127,8 @@ const Contact = () => {
                 rows="4"
                 className="form-control w-full py-2 px-3 block theme-light"
                 placeholder="Type comment"
-                {...register("comment", { required: true })}
+                maxLength={5000}
+                {...register("comment", { required: true, maxLength: 5000 })}
               ></textarea>
               {errors.comment && (
                 <span className="invalid-feedback">Comment is required.</span>
@@ -116,13 +139,16 @@ const Contact = () => {
 
           <div className="col-12">
             <div className="btn-bar">
-              <button className="px-btn px-btn-white">Send Message</button>
+              <button className="px-btn px-btn-white" disabled={submitting}>
+                {submitting ? "Sending…" : "Send Message"}
+              </button>
             </div>
           </div>
           {/* End .col-12 */}
         </div>
       </form>
-      {message && <p>{message}</p>}
+      {message && <p className="text-green-500 mt-3">{message}</p>}
+      {errorMsg && <p className="text-red-500 mt-3">{errorMsg}</p>}
     </>
   );
 };
